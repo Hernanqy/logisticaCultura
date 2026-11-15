@@ -1,0 +1,158 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/ordenes/[id]",
+      "regex": "^/ordenes/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/ordenes/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/solicitudes/[id]",
+      "regex": "^/solicitudes/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/solicitudes/(?<nxtPid>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/calendario",
+      "regex": "^/calendario(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/calendario(?:/)?$"
+    },
+    {
+      "page": "/calendario/anual",
+      "regex": "^/calendario/anual(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/calendario/anual(?:/)?$"
+    },
+    {
+      "page": "/calendario/diario",
+      "regex": "^/calendario/diario(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/calendario/diario(?:/)?$"
+    },
+    {
+      "page": "/calendario/semanal",
+      "regex": "^/calendario/semanal(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/calendario/semanal(?:/)?$"
+    },
+    {
+      "page": "/operativo",
+      "regex": "^/operativo(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/operativo(?:/)?$"
+    },
+    {
+      "page": "/recursos",
+      "regex": "^/recursos(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/recursos(?:/)?$"
+    },
+    {
+      "page": "/recursos/equipamiento",
+      "regex": "^/recursos/equipamiento(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/recursos/equipamiento(?:/)?$"
+    },
+    {
+      "page": "/recursos/espacios",
+      "regex": "^/recursos/espacios(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/recursos/espacios(?:/)?$"
+    },
+    {
+      "page": "/recursos/prestamos",
+      "regex": "^/recursos/prestamos(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/recursos/prestamos(?:/)?$"
+    },
+    {
+      "page": "/recursos/vehiculos",
+      "regex": "^/recursos/vehiculos(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/recursos/vehiculos(?:/)?$"
+    },
+    {
+      "page": "/reportes",
+      "regex": "^/reportes(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/reportes(?:/)?$"
+    },
+    {
+      "page": "/solicitudes",
+      "regex": "^/solicitudes(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/solicitudes(?:/)?$"
+    },
+    {
+      "page": "/solicitudes/nueva",
+      "regex": "^/solicitudes/nueva(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/solicitudes/nueva(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

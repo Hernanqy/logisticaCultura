@@ -1,0 +1,41 @@
+{
+  "status": 307,
+  "headers": {
+    "location": "/operativo",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/calendario/layout,_N_T_/calendario/diario/layout,_N_T_/calendario/diario/page,_N_T_/calendario/diario"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/calendario/diario/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/b07460c970bc60771ce1169a50e2705f01ef71d8850de473efc948934de0f5d0/$/calendario/diario",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/calendario/diario/page"
+    },
+    "isFallback": false
+  }
+}

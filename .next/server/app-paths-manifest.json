@@ -1,0 +1,20 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/calendario/anual/page": "app/calendario/anual/page.js",
+  "/calendario/diario/page": "app/calendario/diario/page.js",
+  "/calendario/page": "app/calendario/page.js",
+  "/calendario/semanal/page": "app/calendario/semanal/page.js",
+  "/operativo/page": "app/operativo/page.js",
+  "/ordenes/[id]/page": "app/ordenes/[id]/page.js",
+  "/page": "app/page.js",
+  "/recursos/equipamiento/page": "app/recursos/equipamiento/page.js",
+  "/recursos/espacios/page": "app/recursos/espacios/page.js",
+  "/recursos/page": "app/recursos/page.js",
+  "/recursos/prestamos/page": "app/recursos/prestamos/page.js",
+  "/recursos/vehiculos/page": "app/recursos/vehiculos/page.js",
+  "/reportes/page": "app/reportes/page.js",
+  "/solicitudes/[id]/page": "app/solicitudes/[id]/page.js",
+  "/solicitudes/nueva/page": "app/solicitudes/nueva/page.js",
+  "/solicitudes/page": "app/solicitudes/page.js"
+}

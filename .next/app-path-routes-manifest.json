@@ -1,0 +1,20 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/calendario/anual/page": "/calendario/anual",
+  "/calendario/diario/page": "/calendario/diario",
+  "/calendario/page": "/calendario",
+  "/calendario/semanal/page": "/calendario/semanal",
+  "/operativo/page": "/operativo",
+  "/ordenes/[id]/page": "/ordenes/[id]",
+  "/page": "/",
+  "/recursos/equipamiento/page": "/recursos/equipamiento",
+  "/recursos/espacios/page": "/recursos/espacios",
+  "/recursos/page": "/recursos",
+  "/recursos/prestamos/page": "/recursos/prestamos",
+  "/recursos/vehiculos/page": "/recursos/vehiculos",
+  "/reportes/page": "/reportes",
+  "/solicitudes/[id]/page": "/solicitudes/[id]",
+  "/solicitudes/nueva/page": "/solicitudes/nueva",
+  "/solicitudes/page": "/solicitudes"
+}

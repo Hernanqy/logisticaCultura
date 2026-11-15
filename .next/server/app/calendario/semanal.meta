@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/calendario/layout,_N_T_/calendario/semanal/layout,_N_T_/calendario/semanal/page,_N_T_/calendario/semanal"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/calendario/semanal/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/d0bd5902965ff9382146d7eb99f158aa59f99a2816b41c0fbd9e27cd135dc28d/$/calendario/semanal",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/calendario/semanal/page"
+    },
+    "isFallback": false
+  }
+}

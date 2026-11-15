@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/recursos/layout,_N_T_/recursos/vehiculos/layout,_N_T_/recursos/vehiculos/page,_N_T_/recursos/vehiculos"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/recursos/vehiculos/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/a1d6602fe3ed51d90aa6bc0c943f699a5ead8f3c539e1cdfaa9ad60a0527cc6d/$/recursos/vehiculos",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/recursos/vehiculos/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/solicitudes/layout,_N_T_/solicitudes/page,_N_T_/solicitudes"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/solicitudes/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/d1dff6fd3bc6b22e3bcd087ac6bd61427d3971d73de2216b4718fe494ae8bfe8/$/solicitudes",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/solicitudes/page"
+    },
+    "isFallback": false
+  }
+}

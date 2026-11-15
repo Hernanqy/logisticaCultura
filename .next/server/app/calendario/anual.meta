@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/calendario/layout,_N_T_/calendario/anual/layout,_N_T_/calendario/anual/page,_N_T_/calendario/anual"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/calendario/anual/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/e09a5046c3936ff303ad5d48622ca6e7d488980eca511e0223d7fef9a0eff103/$/calendario/anual",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/calendario/anual/page"
+    },
+    "isFallback": false
+  }
+}

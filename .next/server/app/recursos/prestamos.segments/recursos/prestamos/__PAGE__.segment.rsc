@@ -1,0 +1,31 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3qfy96eoyh-ek.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+d:"/_next/static/chunks/1hj_wpch3usw_.js"
+e:I[22016,["$2","$d"],""]
+f:I[5014,["$2","$d"],"default"]
+10:I[97367,["$2"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$2"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$2"],"$16"]
+:HL["/_next/static/chunks/1lgn8lrmkneaa.css","style"]
+6:X
+9:X
+9:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"section-page","children":[["$","header",null,{"className":"page-header","children":[["$","$Le",null,{"href":"/","className":"back-button","children":["$","$Lf",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"size":20}]}],["$","div",null,{"children":[["$","span",null,{"className":"eyebrow","children":"LOGÍSTICA · CULTURA"}],["$","h1",null,{"children":"Préstamos entre dependencias"}],["$","p",null,{"children":"Retiro, traslado, entrega y devolución."}]]}]]}],["$","section",null,{"className":"section-grid","children":[["$","$Le",null,{"href":"#","className":"module-card","children":[["$","div",null,{"className":"module-icon","children":["$","$Lf",null,{"icon":{"name":"arrow-left-right","size":24,"node":[["path",{"d":"M8 3 4 7l4 4","key":"9rb6wj"}],["path",{"d":"M4 7h16","key":"6tx8e3"}],["path",{"d":"m16 21 4-4-4-4","key":"siv7j2"}],["path",{"d":"M20 17H4","key":"h6l3hr"}]]},"size":32,"strokeWidth":1.8}]}],["$","div",null,{"className":"module-content","children":[["$","strong",null,{"children":"Nuevo movimiento"}],null]}],null]}],["$","$Le",null,{"href":"#","className":"module-card","children":[["$","div",null,{"className":"module-icon","children":["$","$Lf",null,{"icon":{"name":"clipboard-list","size":24,"node":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1","ry":"1","key":"tgr4d6"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2","key":"116196"}],["path",{"d":"M12 11h4","key":"1jrz19"}],["path",{"d":"M12 16h4","key":"n85exb"}],["path",{"d":"M8 11h.01","key":"1dfujw"}],["path",{"d":"M8 16h.01","key":"18s6g9"}]]},"size":32,"strokeWidth":1.8}]}],["$","div",null,{"className":"module-content","children":[["$","strong",null,{"children":"Movimientos activos"}],null]}],null]}]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/1hj_wpch3usw_.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$6"}}]]
+a:[["children",{"s":"prestamos","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@b","v":"$9","s":"$6"},"c":"$Qc"}]]
+7:[["children",{"s":"recursos","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1lgn8lrmkneaa.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"es","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Logística Cultura"}],["$","meta","1",{"name":"description","content":"Gestión logística de Cultura"}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$6"}},"a":"$@19","u":"$@1a","b":"wzNh-82leRmYN38VJ9Cfo"}
+12:null
+6:300
+1a:true
+6:C
+19:0
+b:"$undefined"
+8:"$undefined"
+5:"$undefined"
+18:"$undefined"
+13:"$undefined"

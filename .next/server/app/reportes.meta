@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/reportes/layout,_N_T_/reportes/page,_N_T_/reportes"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/reportes/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/16770154621f7c3d61228cc3d89ae25a3b531ec67e97635ca9b71b3b6dbe31fd/$/reportes",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/reportes/page"
+    },
+    "isFallback": false
+  }
+}
