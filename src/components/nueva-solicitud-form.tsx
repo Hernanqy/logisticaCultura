@@ -1,4 +1,5 @@
 ﻿"use client";
+import {useSolicitudes} from "@/lib/solicitudes";
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -27,12 +28,15 @@ export function NuevaSolicitudForm() {
   const [urgente, setUrgente] =
     useState(false);
 
-  function guardarSolicitud(
+  const {guardar,uid,ocupado,cargando}=useSolicitudes();
+  const [clave]=useState(()=>crypto.randomUUID());
+  const [creada]=useState(()=>new Date().toISOString());
+  async function guardarSolicitud(
     formData: FormData
   ) {
     const solicitud: SolicitudLogistica = {
-      id: crypto.randomUUID(),
-      createdAt: new Date().toISOString(),
+      id: clave,
+      createdAt: creada,
 
       solicitante:
         String(formData.get("solicitante") ?? ""),
@@ -77,26 +81,17 @@ export function NuevaSolicitudForm() {
       estado: "pendiente",
     };
 
-    const anteriores = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) ?? "[]"
-    );
-
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify([
-        solicitud,
-        ...anteriores,
-      ])
-    );
-
+    if(!uid&&!confirm("Sin sesión de GI. ¿Guardar solo en este equipo? Luego podrás sincronizar desde Solicitudes."))return;
+    if(!await guardar(solicitud))return;
     router.push("/solicitudes");
   }
 
   return (
     <form
-      action={guardarSolicitud}
+      onSubmit={e=>{e.preventDefault();void guardarSolicitud(new FormData(e.currentTarget))}}
       className="request-form"
     >
+      <p role="status">{cargando?"Comprobando sesión…":uid?"La solicitud se guardará en tu cuenta de GI y aparecerá en NEO.":"Sin sesión de GI. Solo se guardará en este equipo."}</p>
       <section className="form-section">
         <div className="form-section-title">
           <ArrowLeftRight size={21} />
@@ -362,7 +357,7 @@ export function NuevaSolicitudForm() {
         </button>
 
         <button
-          type="submit"
+          type="submit" disabled={ocupado||cargando}
           className="button primary"
         >
           <Save size={19} />

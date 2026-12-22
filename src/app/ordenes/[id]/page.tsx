@@ -1,4 +1,5 @@
 ﻿"use client";
+import {useSolicitudes} from "@/lib/solicitudes";
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -19,21 +20,9 @@ const STORAGE_KEY =
 export default function OrdenPage() {
   const params = useParams<{ id: string }>();
 
-  const [solicitud, setSolicitud] =
-    useState<SolicitudLogistica | null>(null);
-
-  useEffect(() => {
-    const datos = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) ?? "[]"
-    ) as SolicitudLogistica[];
-
-    setSolicitud(
-      datos.find(
-        (item) => item.id === params.id
-      ) ?? null
-    );
-  }, [params.id]);
-
+  const {solicitudes,cargando}=useSolicitudes();
+  const solicitud=solicitudes.find(x=>x.id===params.id);
+  if(!cargando&&!solicitud)return <Link href="/solicitudes">Ingresá en Solicitudes con tu cuenta de GI</Link>;
   if (!solicitud) {
     return (
       <main className="section-page">

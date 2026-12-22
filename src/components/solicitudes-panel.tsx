@@ -1,4 +1,5 @@
 ﻿"use client";
+import {useSolicitudes} from "@/lib/solicitudes";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -28,19 +29,20 @@ function textoEstado(estado: string) {
 }
 
 export function SolicitudesPanel() {
-  const [solicitudes, setSolicitudes] =
-    useState<SolicitudLogistica[]>([]);
-
-  useEffect(() => {
-    const datos = localStorage.getItem(STORAGE_KEY);
-
-    setSolicitudes(
-      datos ? JSON.parse(datos) : []
-    );
-  }, []);
-
+  const {solicitudes,guardar,uid,cargando,aviso,ocupado}=useSolicitudes();
+  const pendientes=solicitudes.filter(x=>!x.versionNube);
   return (
     <>
+      {aviso && <p role="alert">{aviso}</p>}
+      {!cargando&&!uid&&<p style={{color:"#8c4109"}}>Sin conexión a GI. Ingresá arriba para ver las solicitudes de tu cuenta. Los registros locales solo se ven en este navegador.</p>}
+      {!!pendientes.length&&uid&&<section style={{background:"#fff4dc",padding:16,borderRadius:14}}>
+       <strong>Solo en este equipo · {pendientes.length}</strong>
+       <p>Elegí la solicitud que querés recuperar en tu cuenta de GI y ver en NEO.</p>
+       {pendientes.map(x=><div key={x.id} style={{marginBlock:14,overflowWrap:"anywhere"}}>
+        <p>{x.detalle} · {x.fechaRetiro} {x.horaRetiro}</p>
+        <button className="button primary" disabled={ocupado} onClick={()=>void guardar(x,true)}>Sincronizar con neoGI</button>
+       </div>)}
+      </section>}
       <div className="module-top-action">
         <Link
           href="/solicitudes/nueva"
@@ -51,7 +53,7 @@ export function SolicitudesPanel() {
         </Link>
       </div>
 
-      {solicitudes.length === 0 ? (
+      {cargando ? <p>Consultando solicitudes…</p> : aviso ? null : solicitudes.length === 0 ? (
         <section className="empty-state">
           <div className="empty-icon">
             <CalendarDays size={31} />
@@ -81,7 +83,7 @@ export function SolicitudesPanel() {
             >
               <div className="request-main">
                 <div>
-                  <div className="request-tags">
+                  <div className="request-tags"><span className="request-type">{solicitud.versionNube?"Sincronizada con neoGI":"Solo en este equipo"}</span>
                     <span
                       className={`status ${solicitud.estado}`}
                     >

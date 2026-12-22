@@ -11,6 +11,7 @@ export type TipoMovimiento =
 
 export type SolicitudLogistica = {
   id: string;
+  versionNube?: string;
   createdAt: string;
 
   solicitante: string;

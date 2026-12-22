@@ -1,4 +1,5 @@
 ﻿"use client";
+import {useSolicitudes} from "@/lib/solicitudes";
 
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -22,9 +23,7 @@ const INVENTARIO_KEY = "gi-logistica-inventario";
 const ANUAL_KEY = "gi-logistica-hitos-anuales";
 
 export function ReportesPanel() {
-  const [solicitudes, setSolicitudes] =
-    useState<SolicitudLogistica[]>([]);
-
+  const {solicitudes}=useSolicitudes();
   const [prestamos, setPrestamos] =
     useState<PrestamoDependencia[]>([]);
 
@@ -35,12 +34,6 @@ export function ReportesPanel() {
     useState<HitoLogisticoAnual[]>([]);
 
   useEffect(() => {
-    setSolicitudes(
-      JSON.parse(
-        localStorage.getItem(SOLICITUDES_KEY) ?? "[]"
-      )
-    );
-
     setPrestamos(
       JSON.parse(
         localStorage.getItem(PRESTAMOS_KEY) ?? "[]"

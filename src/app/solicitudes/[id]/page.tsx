@@ -1,4 +1,5 @@
 ﻿"use client";
+import {useSolicitudes} from "@/lib/solicitudes";
 
 import Link from "next/link";
 import {
@@ -63,14 +64,8 @@ export default function SolicitudDetallePage() {
 
   const router = useRouter();
 
-  const [solicitud, setSolicitud] =
-    useState<SolicitudLogistica | null>(
-      null
-    );
-
-  const [solicitudes, setSolicitudes] =
-    useState<SolicitudLogistica[]>([]);
-
+  const {solicitudes,guardar,cargando,ocupado}=useSolicitudes();
+  const solicitud=solicitudes.find(x=>x.id===params.id);
   const [espacios, setEspacios] =
     useState<EspacioHorario[]>([]);
 
@@ -91,38 +86,13 @@ export default function SolicitudDetallePage() {
   ] = useState("");
 
   useEffect(() => {
-    const datos = JSON.parse(
-      localStorage.getItem(
-        STORAGE_KEY
-      ) ?? "[]"
-    ) as SolicitudLogistica[];
-
-    setSolicitudes(datos);
-
-    const encontrada = datos.find(
-      (item) =>
-        item.id === params.id
-    );
-
-    if (encontrada) {
-      setSolicitud(encontrada);
-
-      setVehiculoId(
-        encontrada.vehiculoId ?? ""
-      );
-
-      setPersonalAsignado(
-        encontrada.personalAsignado ??
-          ""
-      );
-
-      setObservacionesValidacion(
-        encontrada
-          .observacionesValidacion ??
-          ""
-      );
+    if(solicitud){
+      setVehiculoId(solicitud.vehiculoId??"");
+      setPersonalAsignado(solicitud.personalAsignado??"");
+      setObservacionesValidacion(solicitud.observacionesValidacion??"");
     }
-
+  },[solicitud?.id,solicitud?.versionNube]);
+  useEffect(()=>{
     const datosEspacios =
       localStorage.getItem(
         SPACES_KEY
@@ -206,33 +176,7 @@ export default function SolicitudDetallePage() {
     validacionVehiculo?.estado ===
       "conflicto";
 
-  function actualizar(
-    cambios: Partial<SolicitudLogistica>
-  ) {
-    if (!solicitud) return;
-
-    const actualizada = {
-      ...solicitud,
-      ...cambios,
-    };
-
-    const nuevas = solicitudes.map(
-      (item) =>
-        item.id === solicitud.id
-          ? actualizada
-          : item
-    );
-
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(nuevas)
-    );
-
-    setSolicitudes(nuevas);
-    setSolicitud(actualizada);
-  }
-
-  function aprobar() {
+  async function aprobar() {
     if (!solicitud) return;
 
     if (!personalAsignado.trim()) {
@@ -265,7 +209,7 @@ export default function SolicitudDetallePage() {
           item.id === vehiculoId
       );
 
-    actualizar({
+    if(!await guardar({...solicitud,
       vehiculoId:
         vehiculoSeleccionado?.id,
       vehiculo:
@@ -278,13 +222,14 @@ export default function SolicitudDetallePage() {
       estado: "aprobada",
       aprobadoAt:
         new Date().toISOString(),
-    });
+    }))return;
 
     router.push(
       `/ordenes/${solicitud.id}`
     );
   }
 
+  if(!cargando&&!solicitud)return <Link href="/solicitudes">Ingresá en Solicitudes con tu cuenta de GI</Link>;
   if (!solicitud) {
     return (
       <main className="section-page">
@@ -589,7 +534,7 @@ export default function SolicitudDetallePage() {
           <button
             type="button"
             className="button primary"
-            onClick={aprobar}
+            onClick={aprobar} disabled={ocupado}
           >
             <Truck size={19} />
             Aprobar y emitir orden

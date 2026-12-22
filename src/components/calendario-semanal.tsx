@@ -1,4 +1,5 @@
 ﻿"use client";
+import {useSolicitudes} from "@/lib/solicitudes";
 
 import Link from "next/link";
 import {
@@ -158,14 +159,7 @@ type Movimiento = {
 };
 
 export function CalendarioSemanal() {
-  const [
-    solicitudes,
-    setSolicitudes,
-  ] =
-    useState<
-      SolicitudLogistica[]
-    >([]);
-
+  const {solicitudes}=useSolicitudes();
   const [
     hitosAnuales,
     setHitosAnuales,
@@ -185,17 +179,6 @@ export function CalendarioSemanal() {
     );
 
   useEffect(() => {
-    const datos =
-      localStorage.getItem(
-        STORAGE_KEY
-      );
-
-    setSolicitudes(
-      datos
-        ? JSON.parse(datos)
-        : []
-    );
-
     const datosAnuales =
       localStorage.getItem(
         ANNUAL_KEY

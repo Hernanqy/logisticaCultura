@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, type FormEvent } from "react";
-import { createClient } from "@supabase/supabase-js";
+import {cliente,entorno} from "@/lib/solicitudes";
 import styles from "./pedidos-neo.module.css";
 
 type Pedido = {
@@ -17,9 +17,6 @@ type Pedido = {
   }
 };
 type Datos = { filas: Pedido[]; personas: Record<string,string>; hora: number };
-const entorno = "https://logisticacultura-v1-six.vercel.app";
-const conectar = () => createClient("https://nfmjmskvppdxipqhjffi.supabase.co",
-  "sb_publishable_M7SspUZB175WlrGdnaObmA_I_tfPIZf", { auth: { storageKey:"lc-neo-sesion", detectSessionInUrl:false, storage:window.sessionStorage } });
 const etapas = ["Sin tomar","Retiro pendiente","En traslado","Devolución pendiente"];
 const fecha = (v:string) => v.slice(8,10)+"/"+v.slice(5,7)+" "+v.slice(11,16);
 
@@ -43,20 +40,20 @@ function avisos(p:Pedido, lista:Pedido[], ahora:number) {
 }
 
 export function PedidosNeo({hoy=false}:{hoy?:boolean}) {
-  const [db,setDb]=useState<ReturnType<typeof conectar>|null>(null);
+  const [db,setDb]=useState<ReturnType<typeof cliente>|null>(null);
   const [uid,setUid]=useState<string|null>(null);
   const [datos,setDatos]=useState<Datos|null>(null);
   const [error,setError]=useState("");
   const [ocupado,setOcupado]=useState(false);
   useEffect(()=>{
     if(window.location.origin!==entorno)return;
-    const client=conectar();
+    const client=cliente();
     setDb(client);
     const {data}=client.auth.onAuthStateChange((evento,sesion)=>{
       if(evento!=="TOKEN_REFRESHED")setDatos(null);
       setUid(sesion?.user.id||null);
     });
-    return ()=>{data.subscription.unsubscribe();client.auth.stopAutoRefresh()};
+    return ()=>{data.subscription.unsubscribe()};
   },[]);
   useEffect(()=>{
     if(!db||!uid)return;
@@ -104,7 +101,7 @@ export function PedidosNeo({hoy=false}:{hoy?:boolean}) {
       {uid&&<button type="button" onClick={()=>{setDatos(null);setUid(null);setError("");void db.auth.signOut({scope:"local"})}}>Salir de neoGI</button>}
     </header>
     {!uid?<details><summary>Ingresar con mi cuenta de GI</summary>
-      <p>Consultá los pedidos abiertos de tus chats. La sesión dura mientras mantengas esta pestaña abierta.</p>
+      <p>Usá la misma cuenta en la computadora y el celular. Las solicitudes nuevas se sincronizan al guardarlas. La sesión dura mientras mantengas esta pestaña abierta.</p>
       <form onSubmit={ingresar}>
        <input required name="usuario" autoComplete="username" aria-label="Usuario GI" placeholder="Usuario GI"/>
        <input required name="clave" type="password" autoComplete="current-password" aria-label="Contraseña" placeholder="Contraseña"/>
@@ -120,6 +117,6 @@ export function PedidosNeo({hoy=false}:{hoy?:boolean}) {
      {hoy&&<p>Los pedidos sin horario aparecen en Solicitudes.</p>}
     </>:!error&&<p>Consultando pedidos…</p>}
     {error&&<p role="alert">{error}</p>}
-    <footer>{hoy?"Operativo de este equipo":"Solicitudes de este equipo"}</footer>
+    <footer>{hoy?"Operativo de solicitudes":"Solicitudes de Logística"}</footer>
   </section>;
 }

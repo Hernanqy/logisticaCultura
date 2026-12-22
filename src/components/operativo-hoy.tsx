@@ -1,4 +1,5 @@
 ﻿"use client";
+import {useSolicitudes} from "@/lib/solicitudes";
 
 import Link from "next/link";
 import {
@@ -75,27 +76,7 @@ function textoEstado(
 }
 
 export function OperativoHoy() {
-  const [
-    solicitudes,
-    setSolicitudes,
-  ] =
-    useState<
-      SolicitudLogistica[]
-    >([]);
-
-  useEffect(() => {
-    const datos =
-      localStorage.getItem(
-        STORAGE_KEY
-      );
-
-    setSolicitudes(
-      datos
-        ? JSON.parse(datos)
-        : []
-    );
-  }, []);
-
+  const {solicitudes,guardar,aviso}=useSolicitudes();
   const hoy =
     hoyISO();
 
@@ -230,28 +211,13 @@ export function OperativoHoy() {
       | "en_ejecucion"
       | "finalizada"
   ) {
-    const nuevas =
-      solicitudes.map(
-        (item) =>
-          item.id === id
-            ? {
-                ...item,
-                estado,
-              }
-            : item
-      );
-
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(nuevas)
-    );
-
-    setSolicitudes(nuevas);
+    const ficha=solicitudes.find(x=>x.id===id);
+    if(ficha)void guardar({...ficha,estado});
   }
 
   return (
     <>
-      <section className="daily-summary">
+      {aviso&&<p role="alert">{aviso}</p>}<section className="daily-summary">
         <div className="daily-summary-card primary">
           <CalendarClock
             size={22}
