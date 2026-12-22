@@ -1,4 +1,5 @@
-﻿import { PageHeader } from "@/components/page-header";
+﻿import { PedidosNeo } from "@/components/pedidos-neo";
+import { PageHeader } from "@/components/page-header";
 import { OperativoHoy } from "@/components/operativo-hoy";
 
 export default function OperativoPage() {
@@ -9,6 +10,7 @@ export default function OperativoPage() {
         subtitle="Solo lo que necesita atención durante la jornada."
       />
 
+      <PedidosNeo hoy />
       <OperativoHoy />
     </main>
   );

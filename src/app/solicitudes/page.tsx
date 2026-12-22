@@ -1,4 +1,5 @@
-﻿import { PageHeader } from "@/components/page-header";
+﻿import { PedidosNeo } from "@/components/pedidos-neo";
+import { PageHeader } from "@/components/page-header";
 import { SolicitudesPanel } from "@/components/solicitudes-panel";
 
 export default function SolicitudesPage() {
@@ -9,6 +10,7 @@ export default function SolicitudesPage() {
         subtitle="Pedidos que requieren organización logística."
       />
 
+      <PedidosNeo />
       <SolicitudesPanel />
     </main>
   );
